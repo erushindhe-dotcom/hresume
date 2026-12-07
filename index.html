@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harishwar Shindhe | Animated Resume</title>
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1120;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ANIMATED BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #2563eb;
+    filter: blur(150px);
+    opacity: 0.25;
+    top: 10%;
+    left: -100px;
+    animation: move 8s infinite alternate;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #9333ea;
+    filter: blur(150px);
+    opacity: 0.2;
+    bottom: 0;
+    right: -100px;
+    animation: move 8s infinite alternate-reverse;
+    z-index: -1;
+}
+
+@keyframes move {
+    from { transform: translate(0,0); }
+    to { transform: translate(100px,80px); }
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(15,23,42,0.9);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 10%;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 280px;
+    animation: slideLeft 1.2s ease;
+}
+
+.hero-content h4 {
+    color: #60a5fa;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    margin-bottom: 15px;
+}
+
+.hero-content h1 span {
+    color: #60a5fa;
+}
+
+.hero-content h2 {
+    font-size: 22px;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary {
+    border: 1px solid #60a5fa;
+    color: #60a5fa;
+    background: transparent;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px #2563eb66;
+}
+
+/* PROFILE PHOTO */
+.photo-container {
+    flex: 0 0 280px;
+    display: flex;
+    justify-content: center;
+    animation: zoomIn 1.5s ease;
+}
+
+.photo {
+    width: 260px;
+    height: 300px;
+    border-radius: 25px;
+    border: 4px solid #60a5fa;
+    object-fit: cover;
+    background: #1e293b;
+    box-shadow: 0 0 35px #2563eb88;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-70px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* COMMON SECTIONS */
+section {
+    padding: 65px 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #60a5fa;
+}
+
+.section-title span {
+    color: white;
+}
+
+/* GLASS CARDS */
+.card {
+    background: rgba(30,41,59,0.75);
+    border: 1px solid rgba(96,165,250,0.2);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: 0.4s;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #60a5fa;
+    box-shadow: 0 10px 30px #2563eb22;
+}
+
+.card h3 {
+    color: #60a5fa;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.card .date {
+    color: #a78bfa;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* SKILLS */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 20px;
+}
+
+.skill {
+    background: rgba(30,41,59,0.8);
+    border: 1px solid #334155;
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.4s;
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.skill.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.skill:hover {
+    background: #2563eb;
+    transform: translateY(-8px);
+}
+
+.skill h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.skill p {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+/* EDUCATION TIMELINE */
+.timeline {
+    border-left: 3px solid #2563eb;
+    padding-left: 25px;
+    margin-left: 10px;
+}
+
+.timeline .card {
+    position: relative;
+}
+
+.timeline .card::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 30px;
+    width: 16px;
+    height: 16px;
+    background: #60a5fa;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #60a5fa;
+}
+
+/* FOOTER */
+footer {
+    background: #0f172a;
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    border-top: 1px solid #334155;
+}
+
+/* MOBILE */
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 12px;
+    }
+
+    .hero {
+        text-align: center;
+        justify-content: center;
+        padding-top: 50px;
+    }
+
+    .hero-content p {
+        margin: auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .photo-container {
+        flex-basis: 100%;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
+
+/* PRINT */
+@media print {
+    body {
+        background: white;
+        color: #222;
+    }
+
+    body::before, body::after, nav, .buttons {
+        display: none !important;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .hero-content h1,
+    .hero-content h2,
+    .hero-content p,
+    .section-title,
+    .section-title span,
+    .card h3,
+    .card p,
+    .skill h3,
+    .skill p {
+        color: #222 !important;
+    }
+
+    .card, .skill {
+        background: white;
+        border: 1px solid #ccc;
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .photo {
+        animation: none;
+        box-shadow: none;
+    }
+
+    footer {
+        background: white;
+        color: #222;
+    }
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+
+/* SOCIAL LINKS */
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid rgba(96,165,250,0.35);
+    border-radius: 999px;
+    color: #e2e8f0;
+    background: rgba(15,23,42,0.65);
+    text-decoration: none;
+    transition: 0.3s;
+}
+.social-links a:hover {
+    color: white;
+    background: #2563eb;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px #2563eb66;
+}
+.social-links svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    flex: 0 0 auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">HS.</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h4>WELCOME TO MY RESUME</h4>
+
+        <h1>Hi, I'm <span>Harishwar Shindhe</span></h1>
+
+        <h2>Computer Science Engineering Student</h2>
+
+        <p>
+            I am a passionate Computer Science Engineering student
+            interested in programming, web development and
+            emerging technologies. I enjoy learning new skills
+            and developing creative solutions.
+        </p>
+
+        <div class="buttons">
+            <a href="#about" class="btn primary">Explore My Profile</a>
+
+            <button onclick="window.print()" class="btn secondary">
+                Download Resume
+            </button>
+        </div>
+
+    </div>
+
+    <!-- PROFILE PHOTO -->
+    <div class="photo-container">
+        <img src="har.jpeg"
+             alt="Harishwar Shindhe Profile Photo"
+             class="photo"
+             onerror="this.style.display='none'; document.getElementById('photoPlaceholder').style.display='flex';">
+
+        <div id="photoPlaceholder"
+             style="display:none; width:260px; height:300px;
+             border:4px solid #60a5fa; border-radius:25px;
+             background:#1e293b; align-items:center;
+             justify-content:center; text-align:center;
+             color:#60a5fa; font-size:20px; padding:20px;">
+            Add Your<br>Profile Photo<br><br>profile.jpg
+        </div>
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="card">
+        <h3>Career Objective</h3>
+
+        <p>
+            Motivated Computer Science Engineering student with
+            an interest in software development and web technologies.
+            Possess basic knowledge of C, Java, HTML, CSS and Python.
+            Eager to learn new technologies, improve technical skills
+            and contribute to organizational growth through dedication
+            and continuous learning.
+        </p>
+
+        <br>
+
+        <p><strong>Location:</strong> Nulvi, Hubballi, Dharwad, Karnataka</p>
+        <p><strong>Phone:</strong> 6361557489</p>
+        <p><strong>Email:</strong> erushindhe@gmail.com</p>
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="timeline">
+
+        <div class="card">
+            <h3>Bachelor of Engineering - Computer Science</h3>
+            <p class="date">Engineering Education</p>
+            <p>
+                Smt. Kamala and Shri Venkatappa M. Agadi College
+                of Engineering and Technology, Laxmeshwar - 582116.
+            </p>
+            <p><strong>CGPA:</strong> 6.5/10</p>
+        </div>
+
+        <div class="card">
+            <h3>12th / PUC - Science</h3>
+            <p>K.S.S.S. P.U. Science and Commerce College, Budarshingi.</p>
+            <p><strong>Percentage:</strong> 79%</p>
+        </div>
+
+        <div class="card">
+            <h3>10th - SSLC</h3>
+            <p>Shri Gangadhar English Medium High School, Nulvi.</p>
+            <p><strong>Percentage:</strong> 70%</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+
+    <div class="skills">
+
+        <div class="skill">
+            <h3>C Programming</h3>
+            <p>Basic</p>
+        </div>
+
+        <div class="skill">
+            <h3>Java</h3>
+            <p>Beginner</p>
+        </div>
+
+        <div class="skill">
+            <h3>HTML</h3>
+            <p>Basic</p>
+        </div>
+
+        <div class="skill">
+            <h3>CSS</h3>
+            <p>Basic</p>
+        </div>
+
+        <div class="skill">
+            <h3>Python</h3>
+            <p>Beginner</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECT -->
+<section id="projects">
+
+    <h2 class="section-title">My <span>Project</span></h2>
+
+    <div class="card">
+
+        <h3>Smart Hostel Mess Expense Analyzer</h3>
+
+        <p class="date">College Mini Project | 2026</p>
+
+        <p>
+            A proposed system to help analyze hostel mess expenses
+            and understand expenditure details. It aims to make
+            mess expense information easier to organize and review.
+        </p>
+
+        <br>
+
+        <p><strong>Project Area:</strong> Web Application Development</p>
+
+    </div>
+
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+
+    <h2 class="section-title">Certificates & <span>Achievements</span></h2>
+
+    <div class="card">
+        <h3>Java Training</h3>
+        <p>Completion of Java Training.</p>
+    </div>
+
+    <div class="card">
+        <h3>Python for Everybody</h3>
+        <p>Python learning and training.</p>
+    </div>
+
+    <div class="card">
+        <h3>Mini Project Workshop</h3>
+        <p>Participation in Mini Project Workshop.</p>
+    </div>
+
+    <div class="card">
+        <h3>Cyber Security</h3>
+        <p>Cyber Security training and certification.</p>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <div class="card">
+        <h3>Let's Connect</h3>
+        <p>📍 Nulvi, Hubballi, Dharwad, Karnataka</p>
+        <p>📞 6361557489</p>
+        <p>✉ erushindhe@gmail.com</p>
+
+        <div class="social-links" aria-label="Social media profiles">
+            <!-- Replace the # values with your actual profile URLs -->
+            <a href="https://github.com/erushindhe-dotcom" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                    <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.76 2.25 3.19 1.6.1-.73.39-1.23.7-1.51-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.64 5.28-5.15 5.56.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/>
+                </svg>
+                <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/eru-shindhe-8ba9b7357?utm_source=share_via&utm_content=profile&utm_medium=member_android"  aria-label="LinkedIn profile">
+                <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                    <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.7H4.96V9.1h2.97v9.6ZM6.45 7.79a1.72 1.72 0 1 1 .02-3.44 1.72 1.72 0 0 1-.02 3.44ZM19.04 18.7h-2.97v-4.67c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.75H9.76V9.1h2.85v1.31h.04c.4-.75 1.37-1.55 2.82-1.55 3.01 0 3.57 1.98 3.57 4.56v5.28Z"/>
+                </svg>
+                <span>LinkedIn</span>
+            </a>
+        </div>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Harishwar Shindhe | All Rights Reserved</p>
+    <p>Designed with HTML, CSS & JavaScript</p>
+</footer>
+
+<!-- JAVASCRIPT ANIMATIONS -->
+<script>
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".card, .skill").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
